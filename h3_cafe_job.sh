@@ -130,7 +130,7 @@ fi
 
 stamp "smoke test"
 if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v3.json --workflow daxiong-h3-api.json --only tilt-v1 > smoke.txt 2>&1; then
-  stamp "SMOKE_OK"; cp comfy/output/PawLive_Daxiong_Cute*_*.mp4 "$OUT"/ 2>/dev/null || true
+  stamp "SMOKE_OK"; cp -v comfy/output/*.mp4 "$OUT"/ 2>/dev/null || true
 else
   stamp "SMOKE_FAILED"; tail -40 smoke.txt; cp smoke.txt comfyui.log "$OUT"/ 2>/dev/null || true; exit 21
 fi
@@ -143,7 +143,7 @@ for id in squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 sh
   else
     stamp "FAILED $id"; tail -12 "log_$id.txt"
   fi
-  cp comfy/output/PawLive_Daxiong_Cute*_*.mp4 "$OUT"/ 2>/dev/null || true
+  cp -v comfy/output/*.mp4 "$OUT"/ 2>/dev/null || true
   cp "log_$id.txt" "$OUT"/ 2>/dev/null || true
   stamp "outputs now: $(ls "$OUT"/*.mp4 2>/dev/null | wc -l) clips"
 done
