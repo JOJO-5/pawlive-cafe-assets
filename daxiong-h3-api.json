@@ -1,0 +1,154 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "daxiong-h3-input.png"
+      }
+    },
+    "2": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    "3": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    "4": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    "5": {
+      "class_type": "MiniMaxH3ImageToVideo",
+      "inputs": {
+        "clip": [
+          "3",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ],
+        "first_frame": [
+          "1",
+          0
+        ],
+        "prompt": "One continuous locked-off vertical shot of the same stylized black-and-white puppy host, upright at the wooden counter in the same warmly lit cafe. Preserve exactly the puppy's face, original eye size and color, ear shape, markings, body proportions, soft fur, lighting, composition, camera and background from both reference frames. Start at rest: both front paws hold the lower sides of the same ivory ceramic mug, with the cup base resting on the counter. The puppy gives one warm toast of thanks: both paws lift the mug together a few centimeters, keeping it upright and below the muzzle. At the top of the lift, the puppy looks into the lens, gives one tiny gentle nod and holds the cup briefly. Lower the cup straight back onto the counter, returning both paws and the head to the precise original positions. Hold the final resting pose. Keep the visible paw-print relief, handle, latte surface and cup proportions intact. Natural coordinated forepaw movement, no visible human hands, no extra limbs, no drinking, no spill, no jumps, no camera movement, no cuts, no screen overlays, no speech or music.",
+        "width": 768,
+        "height": 1360,
+        "length": 158,
+        "last_frame": [
+          "1",
+          0
+        ]
+      }
+    },
+    "6": {
+      "class_type": "BasicGuider",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "conditioning": [
+          "5",
+          0
+        ]
+      }
+    },
+    "7": {
+      "class_type": "RandomNoise",
+      "inputs": {
+        "noise_seed": 42
+      }
+    },
+    "8": {
+      "class_type": "KSamplerSelect",
+      "inputs": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    "9": {
+      "class_type": "BasicScheduler",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "scheduler": "simple",
+        "steps": 20,
+        "denoise": 1.0
+      }
+    },
+    "10": {
+      "class_type": "SamplerCustomAdvanced",
+      "inputs": {
+        "noise": [
+          "7",
+          0
+        ],
+        "guider": [
+          "6",
+          0
+        ],
+        "sampler": [
+          "8",
+          0
+        ],
+        "sigmas": [
+          "9",
+          0
+        ],
+        "latent_image": [
+          "5",
+          1
+        ]
+      }
+    },
+    "11": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "10",
+          0
+        ],
+        "vae": [
+          "4",
+          0
+        ]
+      }
+    },
+    "12": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "11",
+          0
+        ],
+        "fps": 24,
+        "bit_depth": 8
+      }
+    },
+    "13": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "12",
+          0
+        ],
+        "filename_prefix": "PawLive_Daxiong_Cute",
+        "format": "mp4",
+        "format.codec": "h264"
+      }
+    }
+  }
+}
