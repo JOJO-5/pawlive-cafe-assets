@@ -45,6 +45,13 @@ def prepare(workflow, action):
            if action.get('moves_cup') else ' Keep the ivory embossed paw-print cup upright and completely motionless on the table.')
     inputs['prompt'] = IDENTITY + action['prompt'] + cup + CONSTRAINTS
     inputs['length'] = action.get('frames', 100)
+    # 分辨率由动作自带（每维必须是 32 的倍数，否则 H3 的 latents 整形会报 invalid for input of size）
+    if 'width' in action and 'height' in action:
+        for dim in ('width', 'height'):
+            if action[dim] % 32:
+                raise ValueError(f'{dim}={action[dim]} is not a multiple of 32')
+        inputs['width'] = action['width']
+        inputs['height'] = action['height']
     nodes = graph['prompt']
     if 'reference' in action:
         nodes['1']['inputs']['image'] = action['reference']
@@ -82,7 +89,7 @@ def render(workflow, action, root):
     started = time.monotonic()
     print(f'{action["id"]} task={task}', flush=True)
     last_report = -1
-    while time.monotonic() - started < 3600:
+    while time.monotonic() - started < 1050:
         history = get_json(f'/history/{task}').get(task)
         if history:
             if history['status']['status_str'] != 'success':

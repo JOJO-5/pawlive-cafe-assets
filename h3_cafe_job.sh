@@ -113,7 +113,7 @@ cp assets/daxiong-cafe-keyframe-*.png comfy/input/
 # the parent of comfy/), while ComfyUI's LoadImage resolves it as comfy/input/<name>. The same
 # files have to sit in both places or the precheck fails before anything is submitted.
 cp assets/daxiong-cafe-keyframe-*.png .
-cp assets/daxiong-h3-api.json assets/daxiong_h3_cafe_actions_v3.json assets/run_h3_cafe_actions.py .
+cp assets/daxiong-h3-api.json assets/daxiong_h3_cafe_actions_v5.json assets/run_h3_cafe_actions.py .
 stamp "inputs=$(ls comfy/input | wc -l)"
 
 stamp "start comfyui"
@@ -129,7 +129,7 @@ if ! curl -sf -m 5 http://127.0.0.1:8188/system_stats >/dev/null 2>&1; then
 fi
 
 stamp "smoke test"
-if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v3.json --workflow daxiong-h3-api.json --only tilt-v1 > smoke.txt 2>&1; then
+if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only tilt-v1 > smoke.txt 2>&1; then
   stamp "SMOKE_OK"; cp -v comfy/output/*.mp4 "$OUT"/ 2>/dev/null || true
 else
   stamp "SMOKE_FAILED"; tail -40 smoke.txt; cp smoke.txt comfyui.log "$OUT"/ 2>/dev/null || true; exit 21
@@ -138,7 +138,7 @@ cp smoke.txt "$OUT"/ 2>/dev/null || true
 
 for id in squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1; do
   stamp "begin $id"
-  if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v3.json --workflow daxiong-h3-api.json --only "$id" > "log_$id.txt" 2>&1; then
+  if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only "$id" > "log_$id.txt" 2>&1; then
     stamp "done $id"
   else
     stamp "FAILED $id"; tail -12 "log_$id.txt"
