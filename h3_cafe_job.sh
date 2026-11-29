@@ -129,14 +129,14 @@ if ! curl -sf -m 5 http://127.0.0.1:8188/system_stats >/dev/null 2>&1; then
 fi
 
 stamp "smoke test"
-if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only tilt-v1 > smoke.txt 2>&1; then
+if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only idle-v1 > smoke.txt 2>&1; then
   stamp "SMOKE_OK"; cp -v comfy/output/*.mp4 "$OUT"/ 2>/dev/null || true
 else
   stamp "SMOKE_FAILED"; tail -40 smoke.txt; cp smoke.txt comfyui.log "$OUT"/ 2>/dev/null || true; exit 21
 fi
 cp smoke.txt "$OUT"/ 2>/dev/null || true
 
-for id in squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1; do
+for id in tilt-v1 squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1; do
   stamp "begin $id"
   if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only "$id" > "log_$id.txt" 2>&1; then
     stamp "done $id"
