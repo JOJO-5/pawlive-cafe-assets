@@ -82,7 +82,7 @@ def render(workflow, action, root):
     started = time.monotonic()
     print(f'{action["id"]} task={task}', flush=True)
     last_report = -1
-    while time.monotonic() - started < 1050:
+    while time.monotonic() - started < 3600:
         history = get_json(f'/history/{task}').get(task)
         if history:
             if history['status']['status_str'] != 'success':

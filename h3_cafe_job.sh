@@ -136,7 +136,7 @@ else
 fi
 cp smoke.txt "$OUT"/ 2>/dev/null || true
 
-for id in tilt-v1 squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1; do
+for id in squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1; do
   stamp "begin $id"
   if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v3.json --workflow daxiong-h3-api.json --only "$id" > "log_$id.txt" 2>&1; then
     stamp "done $id"
