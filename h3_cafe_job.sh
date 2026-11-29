@@ -128,17 +128,26 @@ if ! curl -sf -m 5 http://127.0.0.1:8188/system_stats >/dev/null 2>&1; then
   cp comfyui.log "$OUT"/ 2>/dev/null || true; exit 15
 fi
 
-stamp "smoke test"
-if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only idle-v1 > smoke.txt 2>&1; then
-  stamp "SMOKE_OK"; cp -v comfy/output/*.mp4 "$OUT"/ 2>/dev/null || true
-else
-  stamp "SMOKE_FAILED"; tail -40 smoke.txt; cp smoke.txt comfyui.log "$OUT"/ 2>/dev/null || true; exit 21
-fi
-cp smoke.txt "$OUT"/ 2>/dev/null || true
+ACTIONS="${ACTIONS:-daxiong_h3_cafe_actions_v5.json}"
+SMOKE="${SMOKE:-idle-v1}"
+IDS="${IDS:-tilt-v1 squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1}"
+stamp "actions=$ACTIONS smoke=$SMOKE ids=[$IDS]"
 
-for id in tilt-v1 squint-v1 laugh-v1 pawbeg-v1 earflick-v1 leanin-v1 yawn-v1 toast-v1 shy-v1 hearts-v1; do
+if [ "$SMOKE" = "none" ]; then
+  stamp "SMOKE_SKIPPED (SMOKE=none)"
+else
+  stamp "smoke test ($SMOKE)"
+  if venv/bin/python run_h3_cafe_actions.py . --actions "$ACTIONS" --workflow daxiong-h3-api.json --only "$SMOKE" > smoke.txt 2>&1; then
+    stamp "SMOKE_OK"; cp -v comfy/output/*.mp4 "$OUT"/ 2>/dev/null || true
+  else
+    stamp "SMOKE_FAILED"; tail -40 smoke.txt; cp smoke.txt comfyui.log "$OUT"/ 2>/dev/null || true; exit 21
+  fi
+  cp smoke.txt "$OUT"/ 2>/dev/null || true
+fi
+
+for id in $IDS; do
   stamp "begin $id"
-  if venv/bin/python run_h3_cafe_actions.py . --actions daxiong_h3_cafe_actions_v5.json --workflow daxiong-h3-api.json --only "$id" > "log_$id.txt" 2>&1; then
+  if venv/bin/python run_h3_cafe_actions.py . --actions "$ACTIONS" --workflow daxiong-h3-api.json --only "$id" > "log_$id.txt" 2>&1; then
     stamp "done $id"
   else
     stamp "FAILED $id"; tail -12 "log_$id.txt"

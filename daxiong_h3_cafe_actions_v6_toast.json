@@ -1,0 +1,14 @@
+[
+ {
+  "id": "toast-v1",
+  "gift": "咖啡/礼物",
+  "label": "捧杯点头致谢",
+  "frames": 107,
+  "seed": 1608,
+  "reference": "daxiong-cafe-keyframe-natural-bow.png",
+  "prompt": "The small matte ribbon stays physically attached to the same lock of black fur by her ear and moves with her head, under the same warm window light. 0.0-0.8s: paws rest beside the cream mug. 0.8-2.4s: both paws slide inward to wrap the mug and lift it a few centimetres off the table. 2.4-4.2s: nod once with a warm smile while holding the mug. 4.2-5.6s: keep the mug raised and look into the lens. 5.6-7.3s: set the mug back down exactly where it was and settle. Start and finish in the original at-rest pose looking into the lens. Keep the two real canine front paws, the exact black-and-white face markings, the cream mug, the warm window light and the softly blurred cafe background unchanged. No humans, no human fingers, no extra paws, no text, no cuts, no zoom, no sound.",
+  "moves_cup": true,
+  "width": 768,
+  "height": 1344
+ }
+]
