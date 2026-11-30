@@ -113,7 +113,10 @@ cp assets/daxiong-cafe-keyframe-*.png comfy/input/
 # the parent of comfy/), while ComfyUI's LoadImage resolves it as comfy/input/<name>. The same
 # files have to sit in both places or the precheck fails before anything is submitted.
 cp assets/daxiong-cafe-keyframe-*.png .
-cp assets/daxiong-h3-api.json assets/daxiong_h3_cafe_actions_v5.json assets/run_h3_cafe_actions.py .
+cp assets/daxiong-h3-api.json assets/run_h3_cafe_actions.py .
+# 动作表：把所有 v* 表都拷过来，再确认本轮这张真的在（曾经写死 v5，换 v6 就 FileNotFoundError）
+cp assets/daxiong_h3_cafe_actions_v*.json . 2>/dev/null || true
+if [ ! -f "$ACTIONS" ]; then stamp "ACTIONS_MISSING $ACTIONS"; ls -1 assets/daxiong_h3_cafe_actions_*.json; exit 38; fi
 stamp "inputs=$(ls comfy/input | wc -l)"
 
 stamp "start comfyui"
@@ -157,5 +160,8 @@ for id in $IDS; do
   stamp "outputs now: $(ls "$OUT"/*.mp4 2>/dev/null | wc -l) clips"
 done
 cp comfyui.log "$OUT"/ 2>/dev/null || true
-stamp "ALL_DONE clips=$(ls "$OUT"/*.mp4 2>/dev/null | wc -l)"
+CLIPS=$(ls "$OUT"/*.mp4 2>/dev/null | wc -l)
+stamp "ALL_DONE clips=$CLIPS"
+# 0 条也要以非 0 退出：否则 job 报 succeeded 而实际什么都没产出（本轮踩过）
+if [ "$CLIPS" -eq 0 ]; then stamp "ZERO_CLIPS"; exit 41; fi
 ls -lh "$OUT"
